@@ -1,4 +1,4 @@
-import { BrainCircuit } from 'lucide-react';
+simport { BrainCircuit } from 'lucide-react';
 import CodeInput from '@/components/code-input';
 
 export default function HomePage() {
