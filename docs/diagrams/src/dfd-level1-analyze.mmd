@@ -1,0 +1,49 @@
+flowchart TB
+  ext[User]
+
+  subgraph P1[1. Input & Validation]
+    A1[Code Input]
+    A2[Method Selection]
+  end
+
+  subgraph P2[2. Tokenization & Classification]
+    B1[Tokenizer]
+    B2[Classifier]
+  end
+
+  subgraph P3[3. Metrics Engine]
+    C1[Counts: n1, n2, N1, N2]
+    C2[Halstead Formulas: 13]
+    C3[Additional Metrics: LOC, Cyclomatic/CFG, Nesting, Coupling]
+  end
+
+  subgraph P4[4. Results & Visualization]
+    D1[Line-by-line Analysis]
+    D2[Distinct Tokens]
+    D3[Charts & Tables]
+    D4[Exporters: CSV / DOT / JSON]
+  end
+
+  DS1[(Token Set)]
+  DS2[(Metrics Summary)]
+
+  ext -- code + method --> A1
+  ext -- method --> A2
+  A1 --> B1
+  A2 --> B2
+
+  B1 --> B2
+  B2 --> C1
+  C1 --> C2
+  C2 --> C3
+
+  C1 -- write/read --> DS1
+  C2 -- write/read --> DS2
+  C3 -- write/read --> DS2
+
+  C3 --> D1
+  C3 --> D2
+  D1 --> D3
+  D2 --> D3
+  D3 --> D4
+  D4 -- reports, exports --> ext

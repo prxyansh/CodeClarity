@@ -1,0 +1,19 @@
+flowchart LR
+  actor[(User)]
+  subgraph System[CodeClarity]
+    UC1[Input C Code]
+    UC2[Select Calculation Method]
+    UC3[Run Analysis]
+    UC4[View Halstead Metrics]
+    UC5[View Additional Metrics]
+    UC6[Review Line-by-Line Tokens]
+    UC7[Export Tables / CFG]
+  end
+
+  actor --> UC1
+  actor --> UC2
+  actor --> UC3
+  actor --> UC4
+  actor --> UC5
+  actor --> UC6
+  actor --> UC7

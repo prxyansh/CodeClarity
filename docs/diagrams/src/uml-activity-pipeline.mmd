@@ -1,0 +1,13 @@
+flowchart TD
+  A[Receive code + method] --> B{Method?}
+  B -- syntactic --> T1[Tokenize C_TOKEN_REGEX]
+  B -- algorithmic --> T2[Preprocess: ignore comments/preprocessor/declarations]
+  T1 --> C1[Classify tokens: operators vs operands]
+  T2 --> C2[Classify executable tokens]
+  C1 --> D[Count n1, n2, N1, N2]
+  C2 --> D
+  D --> E[Compute 13 Halstead formulas]
+  E --> F[Compute additional metrics: LOC, Cyclomatic/CFG, Nesting, Coupling]
+  F --> G[Prepare line-by-line + distinct tokens]
+  G --> H[Return result to UI]
+

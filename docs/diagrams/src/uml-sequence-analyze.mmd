@@ -1,0 +1,15 @@
+sequenceDiagram
+  autonumber
+  participant U as User
+  participant UI as CodeInput (Client)
+  participant SA as analyzeCode (Server Action)
+  participant HL as halstead.ts (Lib)
+  participant RD as ReportDisplay (Client)
+
+  U->>UI: Paste code + select method
+  UI->>SA: submit(formData)
+  SA->>HL: calculateHalsteadMetrics(code, method)
+  HL-->>SA: { metrics, lineByLine, distinctTokens, additional }
+  SA-->>UI: action result
+  UI->>RD: render with result
+  RD-->>U: Show metrics, tables, charts, CFG exports

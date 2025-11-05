@@ -1,0 +1,21 @@
+documentclass: scrreprt
+fontsize: 11pt
+geometry: margin=1in,footskip=24pt
+colorlinks: true
+linkcolor: RoyalBlue
+urlcolor: RoyalBlue
+toc: false
+toc-depth: 2
+keywords:
+  - Halstead metrics
+  - Cyclomatic complexity
+  - Software engineering
+  - C language analysis
+  - Static analysis
+
+header-includes:
+  - \usepackage{graphicx}
+  - \usepackage{float}
+  - \usepackage{caption}
+  - \captionsetup{font=small,skip=8pt}
+  - \makeatletter\def\fps@figure{ht}\makeatother

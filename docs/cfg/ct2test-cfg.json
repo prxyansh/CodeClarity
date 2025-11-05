@@ -1,0 +1,41 @@
+{
+  "function": "main",
+  "source": "ct2test.c",
+  "cyclomaticComplexity": 5,
+  "components": 1,
+  "counts": { "N": 13, "E": 16, "P": 1, "M": 5 },
+  "notes": "Short-circuit '&&' modeled as two condition nodes (N7, N8). Ternary '?:' modeled as a diamond with immediate merge.",
+  "nodes": [
+    { "id": "N0",  "label": "Entry" },
+    { "id": "N1",  "label": "init (decl, printf, scanf)", "lines": [5, 6, 7] },
+    { "id": "N2",  "label": "?: (num1 > num2)", "lines": [8] },
+    { "id": "N3",  "label": "max = num1", "lines": [8] },
+    { "id": "N4",  "label": "max = num2", "lines": [8] },
+    { "id": "N5",  "label": "merge after ternary" },
+    { "id": "N6",  "label": "while (1)", "lines": [9] },
+    { "id": "N7",  "label": "cond1 (max % num1 == 0)", "lines": [10] },
+    { "id": "N8",  "label": "cond2 (max % num2 == 0)", "lines": [10] },
+    { "id": "N9",  "label": "then { printf; break; }", "lines": [11, 12] },
+    { "id": "N10", "label": "++max", "lines": [14] },
+    { "id": "N11", "label": "return 0", "lines": [16] },
+    { "id": "N12", "label": "Exit" }
+  ],
+  "edges": [
+    { "from": "N0",  "to": "N1" },
+    { "from": "N1",  "to": "N2" },
+    { "from": "N2",  "to": "N3",  "label": "true" },
+    { "from": "N2",  "to": "N4",  "label": "false" },
+    { "from": "N3",  "to": "N5" },
+    { "from": "N4",  "to": "N5" },
+    { "from": "N5",  "to": "N6" },
+    { "from": "N6",  "to": "N7",  "label": "true" },
+    { "from": "N6",  "to": "N11", "label": "false" },
+    { "from": "N7",  "to": "N8",  "label": "true" },
+    { "from": "N7",  "to": "N10", "label": "false" },
+    { "from": "N8",  "to": "N9",  "label": "true" },
+    { "from": "N8",  "to": "N10", "label": "false" },
+    { "from": "N9",  "to": "N11", "label": "break" },
+    { "from": "N10", "to": "N6" },
+    { "from": "N11", "to": "N12" }
+  ]
+}

@@ -1,0 +1,36 @@
+sdigraph CFG_main_ct2test {
+  rankdir=LR;
+  node [shape=box, fontsize=11, fontname="Inter"];
+
+  N0  [label="N0: Entry", shape=oval];
+  N1  [label="N1: init (decl, printf, scanf)"];
+  N2  [label="N2: ?: (num1 > num2)"];
+  N3  [label="N3: max = num1"];
+  N4  [label="N4: max = num2"];
+  N5  [label="N5: merge after ternary", shape=diamond, style=rounded];
+  N6  [label="N6: while (1)", shape=diamond];
+  N7  [label="N7: cond1 (max % num1 == 0)", shape=diamond];
+  N8  [label="N8: cond2 (max % num2 == 0)", shape=diamond];
+  N9  [label="N9: then { printf; break; }"];
+  N10 [label="N10: ++max"];
+  N11 [label="N11: return 0"];
+  N12 [label="N12: Exit", shape=oval];
+
+  // Edges
+  N0  -> N1;
+  N1  -> N2;
+  N2  -> N3 [label="true"];
+  N2  -> N4 [label="false"];
+  N3  -> N5;
+  N4  -> N5;
+  N5  -> N6;
+  N6  -> N7  [label="true"];
+  N6  -> N11 [label="false"]; // exit loop to return
+  N7  -> N8  [label="true"];  // short-circuit '&&'
+  N7  -> N10 [label="false"]; // skip then -> increment
+  N8  -> N9  [label="true"];  // both conjuncts true
+  N8  -> N10 [label="false"]; // second conjunct false -> increment
+  N9  -> N11 [label="break"]; // break exits loop to after while
+  N10 -> N6;                   // loop back
+  N11 -> N12;                  // function exit
+}

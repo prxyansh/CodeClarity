@@ -1,0 +1,1356 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{scrreprt}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\% Define page style for main matter (from Introduction onward)
+\fancypagestyle{main}{%
+  \fancyhf{}
+  % Header
+  \fancyhead[L]{\small CodeClarity SRS}
+  \fancyhead[R]{\small Priyansh Kumar Paswan}
+  \renewcommand{\headrulewidth}{0.4pt}
+  % Footer
+  \fancyfoot[C]{\small Page \thepage}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Software Requirements Specification (SRS)},
+  pdfkeywords={Halstead metrics, Cyclomatic complexity, Software
+engineering, C language analysis, Static analysis},
+  colorlinks=true,
+  linkcolor={RoyalBlue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={RoyalBlue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Software Requirements Specification (SRS)}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{CodeClarity --- C Source Code Complexity Analyzer}
+\author{true}
+\date{November 2025}
+
+\begin{document}
+\maketitle
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={NIT Trichy Logo}]{National_Institute_of_Technology,_Tiruchirappalli.svg.png}}
+\caption{NIT Trichy Logo}
+\end{figure}
+
+\section{National Institute of Technology,
+Tiruchirappalli}\label{national-institute-of-technology-tiruchirappalli}
+
+\subsection{Department of Computer
+Applications}\label{department-of-computer-applications}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Software Requirements Specification
+(SRS)}\label{software-requirements-specification-srs}
+
+\section{CodeClarity}\label{codeclarity}
+
+\subsection{C Source Code Complexity
+Analyzer}\label{c-source-code-complexity-analyzer}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Course:} CA725 -- Software Engineering\\
+\textbf{Program:} Master of Computer Applications (MCA '27)
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Prepared by:}\\
+\textbf{Priyansh Kumar Paswan}\\
+Roll Number: 205124071\\
+MCA '27
+
+\textbf{Team members and Their Roles:} Individual project (Developer,
+Tester, Documenter: Priyansh Kumar Paswan)
+
+\textbf{Department of Computer Applications}\\
+\textbf{National Institute of Technology, Tiruchirappalli}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Course Instructor:}\\
+\textbf{Dr.~Ghanshyam S. Bopche}\\
+Assistant Professor\\
+Department of Computer Applications
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Date:} November 2025
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Project Role:} Individual Project\\
+Developer, Tester, and Documenter: Priyansh Kumar Paswan
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Table of Contents}\label{table-of-contents}
+
+\section{1. Introduction}\label{introduction}
+
+\begin{itemize}
+\tightlist
+\item
+  1.1 Purpose
+\item
+  1.2 Scope
+\item
+  1.3 Problem Statement (Per Assignment)
+\item
+  1.4 Definitions, Acronyms, and Abbreviations
+\item
+  1.5 References
+\item
+  1.6 Overview
+\end{itemize}
+
+\section{2. Overall Description}\label{overall-description}
+
+\begin{itemize}
+\tightlist
+\item
+  2.1 Product Perspective
+\item
+  2.2 Product Functions
+\item
+  2.3 User Classes and Characteristics
+\item
+  2.4 Operating Environment
+\item
+  2.5 Design and Implementation Constraints
+\item
+  2.6 Assumptions and Dependencies
+\end{itemize}
+
+\section{3. External Interface
+Requirements}\label{external-interface-requirements}
+
+\begin{itemize}
+\tightlist
+\item
+  3.1 User Interfaces
+\item
+  3.2 Hardware Interfaces
+\item
+  3.3 Software Interfaces
+\item
+  3.4 Communication Interfaces
+\end{itemize}
+
+\section{4. System Features and
+Requirements}\label{system-features-and-requirements}
+
+\begin{itemize}
+\tightlist
+\item
+  4.1 Parse C Source Code
+\item
+  4.2 Calculate Halstead Metrics (Dual Models)
+\item
+  4.3 Compute Additional Metrics (LOC, Cyclomatic, Nesting, Coupling)
+\item
+  4.4 Generate Line-by-Line Breakdown
+\item
+  4.5 Display Distinct Token Sets
+\item
+  4.6 Export CFG (DOT/JSON)
+\item
+  4.7 Visualize Metrics (Charts)
+\item
+  4.8 Export Analysis Data (CSV)
+\end{itemize}
+
+\section{5. Nonfunctional Requirements
+(NFR)}\label{nonfunctional-requirements-nfr}
+
+\begin{itemize}
+\tightlist
+\item
+  5.1 Performance
+\item
+  5.2 Usability
+\item
+  5.3 Accuracy
+\item
+  5.4 Maintainability
+\item
+  5.5 Scalability
+\item
+  5.6 Portability
+\end{itemize}
+
+\section{6. Other Requirements}\label{other-requirements}
+
+\section{7. Implementation / Proof-of-Concept
+(PoC)}\label{implementation-proof-of-concept-poc}
+
+\section{8. Usability Burden}\label{usability-burden}
+
+\section{9. System Models (Diagrams)}\label{system-models-diagrams}
+
+\begin{itemize}
+\tightlist
+\item
+  9.1 UML Diagrams
+\item
+  9.2 Data Flow Diagrams (DFD)
+\end{itemize}
+
+\section{10. Traceability Matrix (Problem →
+Implementation)}\label{traceability-matrix-problem-implementation}
+
+\section{11. Acceptance Criteria}\label{acceptance-criteria}
+
+\section{12. Assumptions, Risks, and
+Limitations}\label{assumptions-risks-and-limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  12.1 Assumptions
+\item
+  12.2 Risks
+\item
+  12.3 Limitations
+\end{itemize}
+
+\section{13. Declaration}\label{declaration}
+
+\section{14. Acknowledgments}\label{acknowledgments}
+
+\section{15. References}\label{references}
+
+\section{16. Appendices}\label{appendices}
+
+\begin{itemize}
+\tightlist
+\item
+  A. Glossary
+\item
+  B. Technical Environment \& Test Evidence
+\item
+  C. Application Screenshots (Figures C.1--C.10)
+\item
+  D. Diagram Index
+\item
+  E. Sample Code Listing
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{Software Requirements Specification
+(SRS)}\label{software-requirements-specification-srs-1}
+
+\section{CodeClarity -- C Source Code Complexity
+Analyzer}\label{codeclarity-c-source-code-complexity-analyzer}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Revision History}\label{revision-history}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2812}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1875}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2812}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Version
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Date
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Author
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Changes
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1.0 & 2025-11-04 & Priyansh K. Paswan & Initial SRS based on implemented
+system \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Abstract}\label{abstract}
+
+CodeClarity is a web-based tool that analyzes C source code using
+Halstead complexity metrics, with two calculation models (syntactic and
+algorithmic), and provides additional software complexity measures such
+as Lines of Code (LOC), Cyclomatic Complexity with an internal CFG,
+Nesting Depth, and Function Coupling. The system produces visual
+analytics, line-by-line token analysis, and exportable artifacts to
+support software quality assessment and pedagogy.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{1. Introduction}\label{introduction-1}
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{main}
+
+\subsection{Cover Page Imprints (for Printed
+Submission)}\label{cover-page-imprints-for-printed-submission}
+
+This project's printed cover page should include the following details
+and omit the submission date as requested:
+
+\begin{itemize}
+\tightlist
+\item
+  Student Name: Priyansh Kumar Paswan
+\item
+  Roll Number: 205124071
+\item
+  Program \& Batch: MCA '27
+\item
+  Department \& Institute: Department of Computer Applications, National
+  Institute of Technology, Tiruchirappalli
+\item
+  Course: Software Engineering (CA725)
+\item
+  Instructor: Dr.~Ghanshyam S. Bopche, Assistant Professor
+\item
+  University Logo:
+  ./National\_Institute\_of\_Technology,\_Tiruchirappalli.svg.png
+\item
+  Submission Date: Not printed on cover
+\end{itemize}
+
+\subsection{1.1 Purpose}\label{purpose}
+
+This document defines the requirements for CodeClarity to ensure a
+shared understanding between stakeholders (student, instructor) and to
+serve as the basis for validation, maintenance, and future enhancement.
+
+\subsection{1.2 Scope}\label{scope}
+
+\begin{itemize}
+\tightlist
+\item
+  Input: ANSI C source code pasted into a web UI.
+\item
+  Output: Halstead metrics (both models), additional metrics (LOC,
+  Cyclomatic, Nesting, Coupling), line-by-line tokenization, distinct
+  token tables, visualizations, and CFG exports (DOT/JSON).
+\item
+  Users: Students, instructors, and developers exploring code
+  complexity.
+\end{itemize}
+
+\subsection{1.3 Problem Statement (Per
+Assignment)}\label{problem-statement-per-assignment}
+
+Problem 17: Computation and Analysis of Code Complexity Metrics for C
+Source Programs.
+
+Software complexity plays a crucial role in determining maintainability,
+reliability, testability, and performance. Measuring code complexity
+provides quantitative insight to identify potential problem areas for
+refactoring and QA. Widely recognized metrics include Lines of Code
+(LOC), Cyclomatic Complexity, Halstead Metrics, Nesting Depth, and
+Function Coupling.
+
+Existing tools are often embedded within IDEs/commercial platforms and
+may not provide fine-grained breakdowns (function/file/project level)
+for C programs in an accessible, academic context. The goal of this
+project is to design and implement a system that parses given C code and
+computes relevant complexity metrics, generating a comprehensive report
+with visual/statistical summaries to aid interpretation and learning.
+
+Problem 17: Computation and Analysis of Code Complexity Metrics for C
+Source Programs Problem Statement: Software complexity plays a crucial
+role in determining the maintainability, reliability, testability, and
+performance of a program. In particular, measuring code complexity
+provides developers and project managers with quantitative insights into
+potential problem areas, enabling better decisions in debugging,
+refactoring, and quality assurance. Several established metrics such as
+Lines of Code (LOC), Cyclomatic Complexity, Halstead Metrics, Nesting
+Depth, and Function Coupling are widely recognized in software
+engineering as indicators of complexity and maintainability. However,
+existing tools for computing code complexity metrics are often
+integrated into large IDEs or commercial platforms, making them less
+accessible for focused academic study or lightweight analysis.
+Furthermore, many do not provide detailed breakdowns of complexity at
+different granularity levels (function-level, file-level, or
+project-level) for C programs, which are still widely used in systems
+programming, embedded development, and security-critical applications.
+The problem, therefore, is to design and implement a system that can
+parse given C source code and compute relevant code complexity metrics.
+The system should generate a comprehensive complexity report, highlight
+functions or modules with high complexity, and provide visual or
+statistical summaries to aid interpretation. Such a framework will
+support software quality assessment, academic learning, and practical
+code optimization, while also serving as a foundation for advanced
+applications such as fault prediction and automated refactoring
+guidance.
+
+\subsection{1.4 Definitions, Acronyms,
+Abbreviations}\label{definitions-acronyms-abbreviations}
+
+\begin{itemize}
+\tightlist
+\item
+  Halstead Metrics: A family of software metrics based on operators and
+  operands.
+\item
+  Syntactic Model: Inclusive counting of visible tokens.
+\item
+  Algorithmic Model: Executable-only counting per PDF specification.
+\item
+  LOC: Lines of Code; Cyclomatic: McCabe complexity; CFG: Control Flow
+  Graph.
+\end{itemize}
+
+\subsection{1.5 References}\label{references-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Halstead, M.H. ``Elements of Software Science'' (1977).
+\item
+  McCabe, T. ``A Complexity Measure'' (1976).
+\item
+  Project documentation in repo: README.md, docs/*.md.
+\end{itemize}
+
+Note: The complete, properly formatted reference list is consolidated in
+Section 15 (References) at the end of this document.
+
+\subsection{1.6 Overview}\label{overview}
+
+The remainder of this SRS covers the product perspective, functional and
+non-functional requirements, external interfaces, and design-level
+diagrams for traceability.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+
+\section{2. Overall Description}\label{overall-description-1}
+
+\subsection{2.1 Product Perspective}\label{product-perspective}
+
+CodeClarity is a standalone web application built with Next.js 15 (App
+Router) and TypeScript. No persistent database is used; analysis runs on
+the server side and returns results to the browser.
+
+\subsection{2.2 Product Functions}\label{product-functions}
+
+\begin{itemize}
+\tightlist
+\item
+  Tokenize C code; classify tokens as operators/operands.
+\item
+  Compute Halstead metrics for syntactic and algorithmic models.
+\item
+  Compute LOC, Cyclomatic (with heuristic CFG), Nesting Depth, and
+  Function Coupling.
+\item
+  Provide line-by-line and distinct token views.
+\item
+  Visualize metrics via charts; export CFG (DOT/JSON) and tables (CSV).
+\end{itemize}
+
+\subsection{2.3 User Classes and
+Characteristics}\label{user-classes-and-characteristics}
+
+\begin{itemize}
+\tightlist
+\item
+  Student/Developer: Pastes code, selects method, inspects metrics.
+\item
+  Instructor: Uses tool to verify understanding and evaluate complexity.
+\end{itemize}
+
+\subsection{2.4 Operating Environment}\label{operating-environment}
+
+\begin{itemize}
+\tightlist
+\item
+  Browser (Chromium/Chrome/Edge/Firefox, recent versions).
+\item
+  Next.js server (Node.js 18+; dev uses Turbopack).
+\end{itemize}
+
+\subsection{2.5 Design and Implementation
+Constraints}\label{design-and-implementation-constraints}
+
+\begin{itemize}
+\tightlist
+\item
+  Simplified C parser/tokenizer; no full AST.
+\item
+  No persistent storage; session-based transient data.
+\item
+  Production build configured to ignore type/lint errors during builds
+  (documented in next.config). Type checks are run separately.
+\end{itemize}
+
+\subsection{2.6 Assumptions and
+Dependencies}\label{assumptions-and-dependencies}
+
+\begin{itemize}
+\tightlist
+\item
+  Input is valid C program text; exotic extensions may not be fully
+  supported.
+\item
+  Network connectivity for font/CDN (optional) and for deployment
+  access.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+
+\section{3. External Interface
+Requirements}\label{external-interface-requirements-1}
+
+\subsection{3.1 User Interfaces}\label{user-interfaces}
+
+\begin{itemize}
+\tightlist
+\item
+  Single-page UI with:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Code input area with method selection (syntactic/algorithmic)
+  \item
+    Metrics dashboard with cards and charts
+  \item
+    Line-by-line table and distinct token tables with filters and
+    exports
+  \item
+    CFG section with DOT/JSON copy and download
+  \end{itemize}
+\end{itemize}
+
+\subsection{3.2 Hardware Interfaces}\label{hardware-interfaces}
+
+\begin{itemize}
+\tightlist
+\item
+  Standard user workstation with keyboard/mouse and display; no special
+  hardware required.
+\end{itemize}
+
+\subsection{3.3 Software Interfaces}\label{software-interfaces}
+
+\begin{itemize}
+\tightlist
+\item
+  Next.js (App Router) and Server Actions
+\item
+  Recharts for visualization
+\item
+  shadcn/ui (Radix primitives + Tailwind)
+\end{itemize}
+
+\subsection{3.4 Communication
+Interfaces}\label{communication-interfaces}
+
+\begin{itemize}
+\tightlist
+\item
+  HTTPS for deployed app; HTTP for local dev. No external APIs required
+  for core analysis.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+
+\section{4. System Features and Requirements (Functional
+Requirements)}\label{system-features-and-requirements-functional-requirements}
+
+Each feature includes a short contract and key FRs.
+
+\subsection{4.1 Code Input and Method
+Selection}\label{code-input-and-method-selection}
+
+\begin{itemize}
+\tightlist
+\item
+  Inputs: code:string, method in \{syntactic, algorithmic\}
+\item
+  Outputs: AnalysisResult
+\item
+  FR-1: The system shall accept multi-line C source input.
+\item
+  FR-2: The system shall allow selecting exactly one calculation method.
+\end{itemize}
+
+\subsection{4.2 Tokenization and
+Classification}\label{tokenization-and-classification}
+
+\begin{itemize}
+\tightlist
+\item
+  FR-3: The system shall extract tokens using a comprehensive C token
+  regex.
+\item
+  FR-4: The system shall classify tokens into operators/operands per
+  selected model.
+\end{itemize}
+
+\subsection{4.3 Halstead Metrics (Syntactic \&
+Algorithmic)}\label{halstead-metrics-syntactic-algorithmic}
+
+\begin{itemize}
+\tightlist
+\item
+  FR-5: The system shall compute n1, n2, N1, N2 for both models.
+\item
+  FR-6: The system shall compute the 13 standard Halstead formula
+  results.
+\item
+  FR-7: The algorithmic model shall ignore comments, preprocessor
+  directives, pure declarations, and function signatures; matched pairs
+  counted as one ((), \{\}, {[}{]}).
+\end{itemize}
+
+\subsection{4.4 Additional Metrics}\label{additional-metrics}
+
+\begin{itemize}
+\tightlist
+\item
+  FR-8: LOC shall classify lines into code, comment, blank, mixed;
+  compute density.
+\item
+  FR-9: Cyclomatic shall count decision points and produce M = edges −
+  nodes + 2P.
+\item
+  FR-10: A heuristic CFG shall be generated with DOT/JSON export.
+\item
+  FR-11: Nesting analysis shall compute max/avg depth and distribution.
+\item
+  FR-12: Function Coupling shall compute call counts, fan-out, and
+  density.
+\end{itemize}
+
+\subsection{4.5 Visualization \& Exports}\label{visualization-exports}
+
+\begin{itemize}
+\tightlist
+\item
+  FR-13: The system shall visualize metrics with charts and summary
+  cards.
+\item
+  FR-14: The system shall provide CSV export for token tables.
+\item
+  FR-15: The system shall provide DOT/JSON exports for CFG artifacts.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+
+\section{5. Nonfunctional Requirements
+(NFR)}\label{nonfunctional-requirements-nfr-1}
+
+\subsection{5.1 Performance}\label{performance}
+
+\begin{itemize}
+\tightlist
+\item
+  NFR-1: For typical student programs (\textless{} 500 LOC), analysis
+  should complete under 1s on modern hardware.
+\end{itemize}
+
+\subsection{5.2 Reliability \&
+Availability}\label{reliability-availability}
+
+\begin{itemize}
+\tightlist
+\item
+  NFR-2: System should handle malformed inputs gracefully, returning
+  error state without crash.
+\end{itemize}
+
+\subsection{5.3 Usability}\label{usability}
+
+\begin{itemize}
+\tightlist
+\item
+  NFR-3: Clear method toggle, responsive layout, accessible color
+  contrast.
+\end{itemize}
+
+\subsection{5.4 Security}\label{security}
+
+\begin{itemize}
+\tightlist
+\item
+  NFR-4: No persistence of code input; analysis is ephemeral. No
+  third-party transmission of code.
+\end{itemize}
+
+\subsection{5.5 Maintainability}\label{maintainability}
+
+\begin{itemize}
+\tightlist
+\item
+  NFR-5: Core logic centralized in \texttt{src/lib/halstead.ts} with
+  clear function boundaries and tests.
+\end{itemize}
+
+\subsection{5.6 Portability}\label{portability}
+
+\begin{itemize}
+\tightlist
+\item
+  NFR-6: Runs on any modern browser; Node.js 18+ for server.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+
+\section{6. Other Requirements}\label{other-requirements-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Academic imprints and institutional branding on the cover page as per
+  department guidelines.
+\item
+  All diagrams supplied in SVG for high-quality print; screenshots at
+  300 DPI.
+\end{itemize}
+
+\clearpage
+
+\section{7. Implementation / Proof-of-Concept
+(PoC)}\label{implementation-proof-of-concept-poc-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Implemented as a Next.js 15 application with Server Actions.
+\item
+  Core logic in \texttt{src/lib/halstead.ts} verified by automated
+  tests:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Syntactic edge cases: 44/44 PASS
+  \item
+    Algorithmic model: Matches PDF Table 2 (N1=42, N2=31)
+  \item
+    Additional metrics: 6/6 PASS
+  \end{itemize}
+\item
+  Production build passes; typecheck passes.
+\end{itemize}
+
+\clearpage
+
+\section{8. Usability Burden}\label{usability-burden-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Minimal learning curve: single-form submission with clear toggles and
+  charts.
+\item
+  Accessible color contrast and responsive layout; chip-style tokens aid
+  scanning.
+\item
+  Copy/Download affordances reduce friction for documentation.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+
+\section{9. System Models (Diagrams)}\label{system-models-diagrams-1}
+
+\subsection{6.1 DFD -- Context (Level-0)}\label{dfd-context-level-0}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={DFD Context}]{docs/diagrams/img/dfd-context.png}}
+\caption{DFD Context}
+\end{figure}
+
+\subsection{6.2 DFD -- Analyze (Level-1)}\label{dfd-analyze-level-1}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={DFD Level-1}]{docs/diagrams/img/dfd-level1-analyze.png}}
+\caption{DFD Level-1}
+\end{figure}
+
+\subsection{6.3 UML -- Use Case}\label{uml-use-case}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={UML Use Case}]{docs/diagrams/img/uml-usecase.png}}
+\caption{UML Use Case}
+\end{figure}
+
+\subsection{6.4 UML -- Sequence (Analyze
+Code)}\label{uml-sequence-analyze-code}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={UML Sequence}]{docs/diagrams/img/uml-sequence-analyze.png}}
+\caption{UML Sequence}
+\end{figure}
+
+\subsection{6.5 UML -- Activity (Processing
+Pipeline)}\label{uml-activity-processing-pipeline}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={UML Activity}]{docs/diagrams/img/uml-activity-pipeline.png}}
+\caption{UML Activity}
+\end{figure}
+
+\subsection{6.6 UML -- Component
+(Architecture)}\label{uml-component-architecture}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={UML Component}]{docs/diagrams/img/uml-component.png}}
+\caption{UML Component}
+\end{figure}
+
+\subsection{6.7 UML -- Deployment
+(Runtime)}\label{uml-deployment-runtime}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={UML Deployment}]{docs/diagrams/img/uml-deployment.png}}
+\caption{UML Deployment}
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+
+\section{10. Traceability Matrix (Problem →
+Implementation)}\label{traceability-matrix-problem-implementation-1}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3421}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6579}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Requirement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Implementation Artefact
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Halstead tokenization/classification & \texttt{src/lib/halstead.ts} \\
+Syntactic model rules & \texttt{inclusiveHalsteadAnalysis()} in
+\texttt{src/lib/halstead.ts} \\
+Algorithmic model rules & \texttt{algorithmicHalsteadAnalysis()} in
+\texttt{src/lib/halstead.ts} \\
+13 Halstead formulas & \texttt{calculateHalsteadMetrics()} and helper
+functions \\
+LOC metrics & \texttt{calculateLOC()} in \texttt{src/lib/halstead.ts} \\
+Cyclomatic \& CFG & \texttt{calculateCyclomaticComplexity()} +
+\texttt{buildCFG()} \\
+Nesting depth & \texttt{calculateNestingDepth()} \\
+Function coupling & \texttt{calculateFunctionCoupling()} \\
+UI forms \& toggles & \texttt{src/components/code-input.tsx} \\
+Results \& visuals & \texttt{src/components/report-display.tsx},
+\texttt{src/components/additional-metrics.tsx} \\
+Server Action & \texttt{src/app/actions/analyze.ts} \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+
+\section{11. Acceptance Criteria}\label{acceptance-criteria-1}
+
+\begin{itemize}
+\tightlist
+\item
+  AC-1: For the provided PDF sort example, algorithmic counts match
+  Table 2 (n1=12, n2=9, N1=42, N2=31).
+\item
+  AC-2: Syntactic edge-case suite passes (44/44).
+\item
+  AC-3: Additional metrics test suite passes for LOC, Cyclomatic+CFG,
+  Nesting, Coupling.
+\item
+  AC-4: Production build succeeds; no TypeScript errors.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+
+\section{12. Assumptions, Risks, and
+Limitations}\label{assumptions-risks-and-limitations-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Simplified tokenizer may not capture obscure C constructs.
+\item
+  CFG is heuristic and intended for educational visualization.
+\item
+  Build ignores type/lint errors by configuration, but typecheck script
+  is used during development.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+
+\section{13. Declaration}\label{declaration-1}
+
+I, \textbf{Priyansh Kumar Paswan} (Roll No.~205124071), hereby declare
+that the project titled \textbf{``CodeClarity -- C Source Code
+Complexity Analyzer''} submitted in partial fulfillment of the
+requirements for the course \textbf{CA725 -- Software Engineering} is my
+original work. The content presented has been developed independently
+under the guidance of \textbf{Dr.~Ghanshyam S. Bopche}, and all external
+sources, libraries, and references have been properly acknowledged. This
+work has not been submitted elsewhere for any other course or degree.
+
+\textbf{Date}: November 4, 2025\\
+\textbf{Place}: National Institute of Technology, Tiruchirappalli
+
+\textbf{Signature}: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+
+\section{14. Acknowledgments}\label{acknowledgments-1}
+
+I express my sincere gratitude to \textbf{Dr.~Ghanshyam S. Bopche},
+Assistant Professor, Department of Computer Applications, NIT Trichy,
+for his invaluable guidance, support, and expertise throughout this
+project. His insights into software engineering principles and
+complexity metrics were instrumental in shaping this work.
+
+I also acknowledge the contributions of the open-source community,
+particularly the developers of Next.js, React, TypeScript, Tailwind CSS,
+and shadcn/ui, whose tools enabled the rapid development of this
+application.
+
+Special thanks to my peers in the MCA '27 batch for their constructive
+feedback during the testing phase.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+
+\section{15. References}\label{references-2}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Halstead, M. H.} (1977). \emph{Elements of Software Science}.
+  Elsevier Science Inc., New York, NY, USA.
+\item
+  \textbf{McCabe, T. J.} (1976). ``A Complexity Measure.'' \emph{IEEE
+  Transactions on Software Engineering}, vol.~SE-2, no. 4, pp.~308-320.
+\item
+  \textbf{ISO/IEC 9899:2011} (2011). \emph{Information technology --
+  Programming languages -- C (C11 Standard)}. International Organization
+  for Standardization.
+\item
+  \textbf{Next.js Documentation} (2024). Vercel Inc.~Available:
+  https://nextjs.org/docs
+\item
+  \textbf{Tailwind CSS Documentation} (2024). Tailwind Labs. Available:
+  https://tailwindcss.com/docs
+\item
+  \textbf{Standardized Rule Book for Halstead Metric Calculation in ANSI
+  C} (2024). Academic reference for algorithmic model implementation.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+
+\section{16. Appendices}\label{appendices-1}
+
+\subsection{A. Glossary}\label{a.-glossary}
+
+\begin{itemize}
+\tightlist
+\item
+  Operator/Operand: Tokens per Halstead classification.
+\item
+  Potential Vocabulary: Hypothetical minimal vocabulary (n1\emph{, n2}).
+\end{itemize}
+
+\subsection{B. Technical Environment \& Test
+Evidence}\label{b.-technical-environment-test-evidence}
+
+\subsubsection{Development Environment}\label{development-environment}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Component & Version/Details \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Operating System & macOS 15.x \\
+Node.js & v24.10.0 \\
+npm & 11.6.0 \\
+Next.js & 15.x (with Turbopack) \\
+React & 18.x \\
+TypeScript & 5.x (strict mode) \\
+Tailwind CSS & 3.x \\
+shadcn/ui & Latest (Radix UI primitives) \\
+Recharts & 2.x \\
+\end{longtable}
+}
+
+\subsubsection{Test Suite Results}\label{test-suite-results}
+
+All automated tests pass successfully:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Test Suite
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Coverage
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{test-edge-cases.js} (Syntactic Model) & PASS & 44/44 edge cases
+(100\%) \\
+\texttt{test-algorithmic-model.js} (PDF validation) & PASS & Matches PDF
+Table 2: N1=42, N2=31 \\
+\texttt{test-additional-metrics.js} & PASS & 6/6 metrics (LOC,
+Cyclomatic, Nesting, Coupling) \\
+\texttt{verify-formulas.js} & PASS & All 13 Halstead formulas
+validated \\
+TypeScript Typecheck & PASS & Zero errors in strict mode \\
+Production Build & SUCCESS & Build completes without errors \\
+\end{longtable}
+}
+
+For detailed verification documentation, see: -
+\texttt{FORMULA\_VERIFICATION.md} --- Mathematical proof of all metric
+calculations - \texttt{docs/test-results.md} --- Comprehensive edge case
+analysis - \texttt{METRICS\_VERIFICATION.md} --- Visual validation of
+metrics accuracy - \texttt{IMPLEMENTATION\_COMPLETE.md} --- Feature
+completeness checklist
+
+\subsection{C. Application
+Screenshots}\label{c.-application-screenshots}
+
+The following screenshots demonstrate the full functionality of
+CodeClarity:
+
+\subsubsection{Figure C.1: Landing Page with Method
+Selection}\label{figure-c.1-landing-page-with-method-selection}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{docs/screenshots/01-home-landing.png}
+\caption{Figure C.1: Landing Page with Method Selection}
+\par\medskip\small Home screen displaying the CodeClarity branding, method selection toggle (Syntactic vs Algorithmic), and default bubble sort C code in the editor. The drag-and-drop file upload area is also visible above the code input.
+\end{figure}
+
+\subsubsection{Figure C.2: Halstead Metrics
+Overview}\label{figure-c.2-halstead-metrics-overview}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{docs/screenshots/02-halstead-charts.png}
+\caption{Figure C.2: Halstead Metrics Overview}
+\par\medskip\small Visual dashboard showing Key Complexity Metrics (Volume, Difficulty, Effort with log scale toggle), Operator vs. Operand pie chart, Code Density Flow area chart, and Metric Balance Radar chart normalized to 0-100 scale.
+\end{figure}
+
+\subsubsection{Figure C.3: Base Counts
+Summary}\label{figure-c.3-base-counts-summary}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{docs/screenshots/03-base-counts.png}
+\caption{Figure C.3: Base Counts Summary}
+\par\medskip\small Base operator and operand counts: n1 (Unique Ops), N1 (Total Ops), n2 (Unique Operands), N2 (Total Operands), and potential vocabulary counts (n1*, n2*) for single-occurrence tokens.
+\end{figure}
+
+\subsubsection{Figure C.4: Calculated Halstead Metrics
+Grid}\label{figure-c.4-calculated-halstead-metrics-grid}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{docs/screenshots/04-calculated-metrics.png}
+\caption{Figure C.4: Calculated Halstead Metrics Grid}
+\par\medskip\small Comprehensive display of all 13 Halstead-derived metrics including Program Vocabulary (n), Program Length (N), Estimated Length (N-hat), Volume (V), Difficulty (D), Effort (E), Time to Program (T), Delivered Bugs (B), Potential Volume (V*), Program Level (L'), Intelligence Content (I), Language Level (lambda), and True Program Level (L). Each card shows the formula used.
+\end{figure}
+
+\subsubsection{Figure C.5: Distinct Token Sets with
+Filters}\label{figure-c.5-distinct-token-sets-with-filters}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{docs/screenshots/05-distinct-tokens.png}
+\caption{Figure C.5: Distinct Token Sets with Filters}
+\par\medskip\small Four-panel view displaying Unique Operators (n1), Unique Operands (n2), Single-Occurrence Operators (n1*), and Single-Occurrence Operands (n2*) with search filters, copy buttons, and CSV download options.
+\end{figure}
+
+\subsubsection{Figure C.6: Line-by-Line Breakdown
+Table}\label{figure-c.6-line-by-line-breakdown-table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{docs/screenshots/06-line-by-line.png}
+\caption{Figure C.6: Line-by-Line Breakdown Table}
+\par\medskip\small Detailed line-by-line analysis showing source code with operator and operand tokens highlighted as color-coded chips. Includes search filter and CSV export buttons. Demonstrates the sticky header with column sorting.
+\end{figure}
+
+\subsubsection{Figure C.7: Additional Complexity Metrics - Lines of
+Code}\label{figure-c.7-additional-complexity-metrics---lines-of-code}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{docs/screenshots/07-loc-metrics.png}
+\caption{Figure C.7: Additional Complexity Metrics -- Lines of Code}
+\par\medskip\small Lines of Code (LOC) analysis with donut chart showing distribution of Code Lines (28), Comment Lines (1), and Blank Lines (4). Displays Total Lines (33), Code Lines (28), Comment Lines (1), Blank Lines (4), Mixed Lines (0), and Pure Code (28) with comment density percentage.
+\end{figure}
+
+\subsubsection{Figure C.8: Cyclomatic Complexity
+Analysis}\label{figure-c.8-cyclomatic-complexity-analysis}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{docs/screenshots/08-cyclomatic.png}
+\caption{Figure C.8: Cyclomatic Complexity Analysis}
+\par\medskip\small McCabe Cyclomatic Complexity visualization with radial gauge showing complexity of 5 (Low Risk). Includes Decision Points (4), Independent Paths (5), and Recommended Tests (5) with complexity guidelines chart.
+\end{figure}
+
+\subsubsection{Figure C.9: Nesting Depth
+Analysis}\label{figure-c.9-nesting-depth-analysis}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{docs/screenshots/09-nesting-depth.png}
+\caption{Figure C.9: Nesting Depth Analysis}
+\par\medskip\small Nesting Depth analysis displaying Maximum Depth (6), Average Depth (1.48), and Deeply Nested Blocks (0). Bar chart shows depth distribution across levels 0-4 with color coding (teal for acceptable, orange for complex). Includes maintainability best practice guidance.
+\end{figure}
+
+\subsubsection{Figure C.10: Function Coupling
+Metrics}\label{figure-c.10-function-coupling-metrics}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{docs/screenshots/10-coupling.png}
+\caption{Figure C.10: Function Coupling Metrics}
+\par\medskip\small Function Coupling analysis showing Total Functions (3), Function Calls (5), Unique Calls (3), Average Coupling (1.67 calls/function), Max Coupling (3), and Coupling Density (1 ratio). Includes coupling comparison bar chart and function call graph showing relationships between swap(), bubbleSort(), and main(). Status indicator shows "Loose" coupling for good modularity.
+\end{figure}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\textbf{Note}: All screenshots captured at production quality for print
+submission. Use the NIT Trichy logo on the cover page (file:
+\texttt{National\_Institute\_of\_Technology,\_Tiruchirappalli.svg.png}).\#\#\#
+D. Diagram Index - UML Diagrams index: see \texttt{docs/diagrams/uml.md}
+(images in \texttt{docs/diagrams/img/}) - DFD Diagrams index: see
+\texttt{docs/diagrams/dfd.md} (images in \texttt{docs/diagrams/img/})
+
+\subsection{E. Sample Code Listing}\label{e.-sample-code-listing}
+
+The following C code (bubble sort implementation) was used as the
+reference example for all metrics calculations and screenshots
+throughout this document:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// Example C code: Bubble Sort}
+\PreprocessorTok{\#include }\ImportTok{\textless{}stdio.h\textgreater{}}
+
+\DataTypeTok{void}\NormalTok{ swap}\OperatorTok{(}\DataTypeTok{int} \OperatorTok{*}\NormalTok{xp}\OperatorTok{,} \DataTypeTok{int} \OperatorTok{*}\NormalTok{yp}\OperatorTok{)} \OperatorTok{\{}
+    \DataTypeTok{int}\NormalTok{ temp }\OperatorTok{=} \OperatorTok{*}\NormalTok{xp}\OperatorTok{;}
+    \OperatorTok{*}\NormalTok{xp }\OperatorTok{=} \OperatorTok{*}\NormalTok{yp}\OperatorTok{;}
+    \OperatorTok{*}\NormalTok{yp }\OperatorTok{=}\NormalTok{ temp}\OperatorTok{;}
+\OperatorTok{\}}
+
+\DataTypeTok{void}\NormalTok{ bubbleSort}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ arr}\OperatorTok{[],} \DataTypeTok{int}\NormalTok{ n}\OperatorTok{)} \OperatorTok{\{}
+    \DataTypeTok{int}\NormalTok{ i}\OperatorTok{,}\NormalTok{ j}\OperatorTok{;}
+    \ControlFlowTok{for} \OperatorTok{(}\NormalTok{i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}}\NormalTok{ n }\OperatorTok{{-}} \DecValTok{1}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+        \ControlFlowTok{for} \OperatorTok{(}\NormalTok{j }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ j }\OperatorTok{\textless{}}\NormalTok{ n }\OperatorTok{{-}}\NormalTok{ i }\OperatorTok{{-}} \DecValTok{1}\OperatorTok{;}\NormalTok{ j}\OperatorTok{++)} \OperatorTok{\{}
+            \ControlFlowTok{if} \OperatorTok{(}\NormalTok{arr}\OperatorTok{[}\NormalTok{j}\OperatorTok{]} \OperatorTok{\textgreater{}}\NormalTok{ arr}\OperatorTok{[}\NormalTok{j }\OperatorTok{+} \DecValTok{1}\OperatorTok{])} \OperatorTok{\{}
+\NormalTok{                swap}\OperatorTok{(\&}\NormalTok{arr}\OperatorTok{[}\NormalTok{j}\OperatorTok{],} \OperatorTok{\&}\NormalTok{arr}\OperatorTok{[}\NormalTok{j }\OperatorTok{+} \DecValTok{1}\OperatorTok{]);}
+            \OperatorTok{\}}
+        \OperatorTok{\}}
+    \OperatorTok{\}}
+\OperatorTok{\}}
+
+\DataTypeTok{int}\NormalTok{ main}\OperatorTok{()} \OperatorTok{\{}
+    \DataTypeTok{int}\NormalTok{ arr}\OperatorTok{[]} \OperatorTok{=} \OperatorTok{\{}\DecValTok{64}\OperatorTok{,} \DecValTok{34}\OperatorTok{,} \DecValTok{25}\OperatorTok{,} \DecValTok{12}\OperatorTok{,} \DecValTok{22}\OperatorTok{,} \DecValTok{11}\OperatorTok{,} \DecValTok{90}\OperatorTok{\};}
+    \DataTypeTok{int}\NormalTok{ n }\OperatorTok{=} \KeywordTok{sizeof}\OperatorTok{(}\NormalTok{arr}\OperatorTok{)} \OperatorTok{/} \KeywordTok{sizeof}\OperatorTok{(}\NormalTok{arr}\OperatorTok{[}\DecValTok{0}\OperatorTok{]);}
+\NormalTok{    bubbleSort}\OperatorTok{(}\NormalTok{arr}\OperatorTok{,}\NormalTok{ n}\OperatorTok{);}
+\NormalTok{    printf}\OperatorTok{(}\StringTok{"Sorted array: }\SpecialCharTok{\textbackslash{}n}\StringTok{"}\OperatorTok{);}
+    \DataTypeTok{int}\NormalTok{ i}\OperatorTok{;}
+    \ControlFlowTok{for} \OperatorTok{(}\NormalTok{i }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ i }\OperatorTok{\textless{}}\NormalTok{ n}\OperatorTok{;}\NormalTok{ i}\OperatorTok{++)} \OperatorTok{\{}
+\NormalTok{        printf}\OperatorTok{(}\StringTok{"}\SpecialCharTok{\%d}\StringTok{ "}\OperatorTok{,}\NormalTok{ arr}\OperatorTok{[}\NormalTok{i}\OperatorTok{]);}
+    \OperatorTok{\}}
+\NormalTok{    printf}\OperatorTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\OperatorTok{);}
+    \ControlFlowTok{return} \DecValTok{0}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Complexity Summary for this code:} - \textbf{Lines of Code}: 33
+total (28 code, 1 comment, 4 blank) - \textbf{Halstead Metrics}
+(Syntactic Model): n1=29, N1=155, n2=20, N2=64, Volume=1,229.62,
+Effort=57,054.44 - \textbf{Cyclomatic Complexity}: 5 (Low Risk) -
+\textbf{Maximum Nesting Depth}: 6 levels - \textbf{Function Coupling}: 3
+functions, 5 calls (Loose coupling)
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+End of Document.
+
+\end{document}

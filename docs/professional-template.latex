@@ -1,0 +1,85 @@
+% Pandoc LaTeX template (professional)
+% Uses KOMA-Script and Tectonic-compatible packages
+\documentclass[$if(fontsize)$$fontsize$,$endif$paper=a4,$if(documentclassoptions)$$documentclassoptions$$endif$]{scrreprt}
+
+% Encoding and fonts
+% Avoid system font dependencies for portability
+\usepackage{ifxetex}
+\ifxetex
+	\usepackage{fontspec}
+	\defaultfontfeatures{Ligatures=TeX}
+\else
+	\usepackage[T1]{fontenc}
+	\usepackage[utf8]{inputenc}
+	\usepackage{lmodern}
+\fi
+
+% Micro-typography and spacing
+\usepackage[stretch=10]{microtype}
+\usepackage{setspace}
+\onehalfspacing
+
+% Geometry and headers
+\usepackage[$if(geometry)$$geometry$$else$margin=1in$endif$]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{$title$}
+\rhead{\leftmark}
+\cfoot{\thepage}
+
+% Colors and links
+\usepackage{xcolor}
+\definecolor{RoyalBlue}{RGB}{65,105,225}
+\usepackage[colorlinks=$if(colorlinks)$$colorlinks$$else$true$endif$,linkcolor=$if(linkcolor)$$linkcolor$$else$RoyalBlue$endif$,urlcolor=$if(urlcolor)$$urlcolor$$else$RoyalBlue$endif$,citecolor=$if(citecolor)$$citecolor$$else$RoyalBlue$endif$]{hyperref}
+
+% Graphics and tables
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{caption}
+
+% Code blocks
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,backgroundcolor=\color{black!3},rulecolor=\color{black!20},numbers=left,numberstyle=\tiny,numbersep=8pt}
+
+% Pandoc list tightening macro if needed
+\providecommand{\tightlist}{%
+	\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% Title page
+\newcommand{\titlepagedecoration}{%
+	\begin{center}
+		{\Large \textbf{$institute$}}\\[0.25em]
+		{\large $course$}\\[2em]
+		{\huge \textbf{$title$}}\\[0.5em]
+		{\Large $subtitle$}\\[2em]
+		\rule{0.9\textwidth}{0.4pt}\\[1em]
+		{\large \textbf{Submitted by}}\\[0.25em]
+		{\large $for(author)$$author.name$$if(author.role)$ — $author.role$$endif$$sep$\\$endfor$}\\[0.5em]
+		{\large \textbf{Instructor}}\\[0.25em]
+		{\large $instructor$}\\[1.5em]
+		{\large $date$}
+	\end{center}
+	\vfill
+}
+
+\begin{document}
+
+% Title page
+\thispagestyle{empty}
+\titlepagedecoration
+\clearpage
+
+$if(toc)$
+{\hypersetup{linkcolor=black}
+\tableofcontents
+\clearpage}
+$endif$
+
+$body$
+
+\end{document}

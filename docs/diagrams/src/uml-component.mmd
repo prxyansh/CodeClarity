@@ -1,0 +1,22 @@
+flowchart TB
+  subgraph Client[Client Browser]
+    C1[CodeInput]
+    C2[ReportDisplay]
+    C3[AdditionalMetrics]
+    C4[Charts - Recharts]
+    C5[UI - shadcn/ui]
+  end
+
+  subgraph Server[Next.js App Server]
+    SA[Server Action: analyzeCode]
+    LIB[Lib: halstead.ts]
+  end
+
+  C1 --> SA
+  SA --> LIB
+  LIB --> SA
+  SA --> C2
+  C2 --> C4
+  C2 --> C5
+  C3 --> C4
+
