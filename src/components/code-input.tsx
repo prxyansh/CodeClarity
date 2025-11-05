@@ -1,9 +1,8 @@
 'use client';
 
-import { useActionState, useEffect, useRef, useState } from 'react';
-import { useFormStatus } from 'react-dom';
-import { analyzeCode } from '@/app/actions/analyze';
-import type { AnalysisResult } from '@/app/actions/analyze';
+import { useEffect, useRef, useState } from 'react';
+import { analyzeCodeClient, type AnalysisResult } from '@/lib/analyze-client';
+import type { CalculationMethod } from '@/lib/halstead';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -25,28 +24,27 @@ const initialState: AnalysisResult = {
   error: null,
 };
 
-function SubmitButton() {
-  const { pending } = useFormStatus();
-  return (
-    <Button type="submit" disabled={pending} className="w-full sm:w-48 h-12 text-lg">
-      {pending ? (
-        <>
-          <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-          Analyzing...
-        </>
-      ) : 'Analyze Code'}
-    </Button>
-  );
-}
-
 export default function CodeInput() {
-  const [state, formAction] = useActionState(analyzeCode, initialState);
+  const [state, setState] = useState<AnalysisResult>(initialState);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [code, setCode] = useState('');
-  const [method, setMethod] = useState('syntactic');
+  const [method, setMethod] = useState<CalculationMethod>('syntactic');
   const [filename, setFilename] = useState<string | null>(null);
   const [dragActive, setDragActive] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
+
+  const handleAnalyze = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsAnalyzing(true);
+    
+    // Use setTimeout to allow UI to update
+    setTimeout(() => {
+      const result = analyzeCodeClient(code, method);
+      setState(result);
+      setIsAnalyzing(false);
+    }, 100);
+  };
 
   const defaultCode = `// Example C code: Bubble Sort
 #include <stdio.h>
@@ -154,10 +152,10 @@ int main() {
 
   return (
     <div className="space-y-8">
-      <form action={formAction} className="space-y-6">
+      <form onSubmit={handleAnalyze} className="space-y-6">
         <RadioGroup
           defaultValue="syntactic"
-          onValueChange={setMethod}
+          onValueChange={(value) => setMethod(value as CalculationMethod)}
           className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto"
         >
             <Card className="group hover:shadow-xl transition-all duration-300">
@@ -234,7 +232,14 @@ int main() {
           />
         </div>
         <div className="flex justify-center pt-4">
-          <SubmitButton />
+          <Button type="submit" disabled={isAnalyzing} className="w-full sm:w-48 h-12 text-lg">
+            {isAnalyzing ? (
+              <>
+                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                Analyzing...
+              </>
+            ) : 'Analyze Code'}
+          </Button>
         </div>
       </form>
       
